@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0f172a; /* Color de fondo oscuro fijo */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0f172a;
+  color: #94a3b8;
+  overflow-x: hidden;
+}
+
+/* Selección de texto personalizada */
+::selection {
+  background-color: #5eead4; /* Color Teal */
+  color: #0f172a;
+}
