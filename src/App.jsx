@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Github, Linkedin, Mail, ArrowUpRight, Layers, Sun, Moon, User } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUpRight, Layers, Sun, Moon, User, Code2, Dumbbell, ShoppingBag, Boxes } from 'lucide-react';
 
 // --- ÍCONOS CUSTOM ---
 
@@ -18,7 +18,7 @@ const GooglePlayIcon = ({ className = "" }) => (
   </svg>
 );
 
-// Icono personalizado de Mate MEJORADO (Relleno y más visible)
+// Icono personalizado de Mate
 const MateIcon = ({ className = "" }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
     <path d="M2,11.5C2,15.64 5.36,19 9.5,19C11.38,19 13.08,18.3 14.41,17.14L16.29,19L17.71,17.59L15.82,15.7C16.56,14.47 17,13.03 17,11.5H2M18.67,3C18.67,3 20.33,7 15.67,9H17.21C20.91,7.21 21.5,3 21.5,3H18.67Z" />
@@ -41,6 +41,14 @@ const TAG_COLORS = {
   "Laravel": "text-rose-700 bg-rose-100 border-rose-200",
   "SQL": "text-orange-700 bg-orange-100 border-orange-200",
   ".NET": "text-violet-700 bg-violet-100 border-violet-200",
+  "Next.js": "text-slate-800 bg-slate-100 border-slate-300",
+  "TypeScript": "text-blue-700 bg-blue-100 border-blue-200",
+  "Tailwind": "text-cyan-700 bg-cyan-100 border-cyan-200",
+  "Cloudflare": "text-orange-700 bg-orange-100 border-orange-200",
+  "Mercado Pago": "text-sky-700 bg-sky-100 border-sky-200",
+  "PWA": "text-teal-700 bg-teal-100 border-teal-200",
+  "IA": "text-purple-700 bg-purple-100 border-purple-200",
+  "APIs REST": "text-slate-700 bg-slate-100 border-slate-200",
   "default": "text-slate-600 bg-slate-100 border-slate-200"
 };
 
@@ -48,25 +56,24 @@ const TAG_COLORS = {
 const DATA = {
   name: "Mario Nicolas Piva",
   role: "Full Stack Developer",
-  bio: "+3 años de experiencia. Analista en Sistemas y Full Stack Developer de Argentina 🇦🇷. Especializado en el desarrollo de arquitecturas escalables y aplicaciones web únicas.",
+  bio: "+3 años construyendo y manteniendo aplicaciones web en producción. Especializado en PHP/Laravel, React, Angular y Node.js. Co-fundador de DoctaInnova, donde desarrollo productos SaaS y de e-commerce propios 🧉🇦🇷.",
   location: "Argentina",
-  // Texto Sobre Mí actualizado
   aboutText: (
     <>
       <p className="mb-4">
-        Me llamo Mario Nicolas, pero mis amigos me dicen <span className="font-semibold">Nico</span>. 
-        Empecé a programar hace más de 4 años, cuando descubrí que con líneas de código podía solucionar problemas reales. 
-        Actualmente, combino mi rol técnico con el de emprendedor liderando <span className="font-semibold">Sumate</span>.
+        Me llamo Mario Nicolas, pero me dicen <span className="font-semibold">Nico</span>.
+        Empecé a programar hace más de 3 años, cuando descubrí que con líneas de código podía resolver problemas reales.
+        Hoy combino mi trabajo como Full Stack Developer con mi rol de co-fundador en <span className="font-semibold">DoctaInnova</span>,
+        donde construyo productos propios como <span className="font-semibold">Tiendoo</span> y <span className="font-semibold">GymAr</span>.
       </p>
       <p className="mb-4">
-        Mi carrera ha sido un viaje desde el soporte TI hasta la arquitectura de software de alto nivel. 
-        He colaborado con empresas como <span className="font-semibold">Alpha Quimica</span>, <span className="font-semibold">Maser Informática</span> y <span className="font-semibold">Laboratorio S.M</span>, 
-        modernizando sus sistemas y llevando sus operaciones a la nube. Aunque disfruto del backend y las bases de datos, 
-        tengo una debilidad por crear experiencias móviles fluidas con Flutter.
+        Mi carrera fue un viaje desde el soporte TI hasta el desarrollo full stack. Trabajé con empresas como <span className="font-semibold">Alpha Química</span> y <span className="font-semibold">Maser Informática</span>,
+        modernizando sus sistemas y llevando sus operaciones a producción. Disfruto tanto del backend y las bases de datos
+        (PHP/Laravel, Node.js, PostgreSQL) como de crear experiencias mobile fluidas con Flutter.
       </p>
       <p>
-        Más allá de la pantalla, soy un apasionado del mate <MateIcon className="inline-block w-5 h-5 text-amber-700 align-text-bottom mb-0.5" /> (de ahí nació mi app). 
-        Creo firmemente que la tecnología debe servir para conectar a las personas, no para aislarlas. 
+        Más allá de la pantalla, soy un apasionado del mate <MateIcon className="inline-block w-5 h-5 text-amber-700 align-text-bottom mb-0.5" /> (de ahí nació <span className="font-semibold">Sumate</span>).
+        Creo firmemente que la tecnología debe servir para conectar a las personas, no para aislarlas.
         Mi objetivo es seguir construyendo herramientas que, como un buen mate, se compartan y se disfruten.
       </p>
     </>
@@ -74,19 +81,31 @@ const DATA = {
   social: {
     github: "https://github.com/nicopiva13",
     linkedin: "https://www.linkedin.com/in/nicolaspiva/",
-    email: "mailto:nicolas@example.com",
-    whatsapp: "https://wa.me/+5493535621468"
+    email: "mailto:nicopiva13@gmail.com",
+    whatsapp: "https://wa.me/5493535621468"
   },
   experience: [
     {
+      company: "DoctaInnova",
+      role: "Co-Founder & Full Stack Developer",
+      period: "2026 — Actualidad",
+      link: "https://doctainnova.com",
+      icon: Code2,
+      iconColor: "text-blue-500",
+      desc: "Estudio de desarrollo co-fundado. Construyo productos SaaS y de e-commerce propios (Tiendoo, GymAr) y soluciones a medida para pymes: tiendas online, sistemas de gestión y sitios institucionales, de punta a punta.",
+      tags: ["React", "Next.js", "Laravel", "PHP", "Flutter", "PostgreSQL"]
+    },
+    {
       company: "Sumate",
-      role: "Founder & CEO",
-      period: "Actualidad",
+      role: "Co-Founder & Lead Developer",
+      period: "2025 — Actualidad",
       logoUrl: "https://www.appsumate.com/logo.png",
       link: "https://www.appsumate.com",
-      desc: "Fundador de la plataforma. Sumate es un ecosistema digital integral diseñado para la gestión y automatización de servicios y suscripciones. La aplicación centraliza el acceso a herramientas digitales, permitiendo a los usuarios administrar sus activos, optimizar costos y automatizar pagos en un entorno seguro y escalable.",
-      tags: ["Flutter", "Go", "PostgreSQL", "n8n", "Firebase", "VPS"],
-      logoBg: "bg-white", 
+      icon: MateIcon,
+      iconColor: "text-amber-600",
+      desc: "Red social mobile geolocalizada para la comunidad matera: permite encontrar rondas de mate cercanas, organizar encuentros reales y conectar con otros usuarios en tiempo real, con validación de identidad para mayor seguridad.",
+      tags: ["Flutter", "Go", "PostgreSQL", "Firebase"],
+      logoBg: "bg-white",
       logoPadding: "p-0",
       logoFit: "object-cover"
     },
@@ -96,7 +115,9 @@ const DATA = {
       period: "2023 — Actualidad",
       logoUrl: "https://www.maserinformatica.com/assets/img/logo.png",
       link: "https://www.maserinformatica.com/index.php",
-      desc: "Desarrollo y mantenimiento de sistemas de gestión empresarial. Migración de módulos legacy y creación de nuevas funcionalidades full stack para clientes corporativos, asegurando la continuidad operativa y la eficiencia de los procesos.",
+      icon: Code2,
+      iconColor: "text-sky-500",
+      desc: "Desarrollo y mantenimiento de sistemas de gestión empresarial y plataformas de e-commerce. Diseño de APIs REST, integraciones con terceros y despliegues estables en producción, asegurando la continuidad operativa.",
       tags: ["Angular", "React", "Node.js", "PHP", "Laravel", "SQL", ".NET"],
       logoBg: "bg-[#1565C0]",
       logoPadding: "p-2",
@@ -105,16 +126,20 @@ const DATA = {
   ],
   projects: [
     {
-      title: "Sumate (App)",
-      desc: (
-        <span>
-          App social diseñada para conectar a personas amantes del mate. Encuentra compañeros, organiza rondas y descubre nuevos lugares. Disponible en <span className="font-semibold">Google Play</span> <GooglePlayIcon className="inline-block w-4 h-4 ml-0.5 -mt-0.5 align-middle" />
-        </span>
-      ),
-      link: "https://www.appsumate.com/",
-      logoUrl: "https://www.appsumate.com/logo.png",
-      logoBg: "bg-white",
-      logoFit: "object-cover"
+      title: "Tiendoo",
+      desc: "Plataforma de e-commerce para pymes con un asistente de ventas por IA que vende 24/7, cobros con Mercado Pago e integración con logística (Andreani, OCA, Correo).",
+      link: "https://tiendoo.app",
+      icon: ShoppingBag,
+      iconColor: "text-emerald-500",
+      tags: ["Next.js", "APIs REST", "Mercado Pago", "IA"]
+    },
+    {
+      title: "GymAr",
+      desc: "Software SaaS de gestión para gimnasios: administración de socios, cuotas, control de accesos y métricas. Disponible como PWA instalable en el celular.",
+      link: "https://gymar.app",
+      icon: Dumbbell,
+      iconColor: "text-rose-500",
+      tags: ["React", "TypeScript", "PHP", "Cloudflare", "PWA"]
     },
     {
       title: "Coronel Mayorista",
@@ -122,13 +147,25 @@ const DATA = {
       link: "https://coronelmayorista.com/",
       logoUrl: "https://coronelmayorista.com/assets/img/logoFPT.png",
       logoBg: "bg-white",
-      logoFit: "object-contain"
+      logoFit: "object-contain",
+      icon: Boxes,
+      iconColor: "text-slate-500",
+      tags: ["PHP", "Laravel", "Angular"]
     },
     {
-      title: "API Gateway Service",
-      desc: "Microservicio de autenticación de alta disponibilidad para arquitecturas distribuidas.",
-      link: "https://github.com/nicopiva13",
-      color: "bg-emerald-50 text-emerald-600"
+      title: "Sumate (App)",
+      desc: (
+        <span>
+          App social para conectar a personas amantes del mate: encontrá compañeros, organizá rondas y descubrí nuevos lugares. Disponible en <span className="font-semibold">Google Play</span> <GooglePlayIcon className="inline-block w-4 h-4 ml-0.5 -mt-0.5 align-middle" />
+        </span>
+      ),
+      link: "https://www.appsumate.com/",
+      logoUrl: "https://www.appsumate.com/logo.png",
+      logoBg: "bg-white",
+      logoFit: "object-cover",
+      icon: MateIcon,
+      iconColor: "text-amber-600",
+      tags: ["Flutter", "Go", "PostgreSQL"]
     }
   ]
 };
@@ -137,7 +174,7 @@ const DATA = {
 
 const Badge = ({ children, isDark }) => {
   const styleClass = TAG_COLORS[children] || TAG_COLORS["default"];
-  
+
   if (isDark) {
     return (
       <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium mr-2 mb-2 border hover:brightness-110 transition-all cursor-default bg-slate-800 border-slate-700 text-slate-300">
@@ -155,18 +192,39 @@ const Badge = ({ children, isDark }) => {
 
 const Card = ({ children, className = "", isDark }) => (
   <div className={`rounded-3xl p-6 transition-all duration-300 ${
-    isDark 
-      ? 'bg-[#171717] border border-slate-800 text-slate-300 shadow-none' 
+    isDark
+      ? 'bg-[#171717] border border-slate-800 text-slate-300 shadow-none'
       : 'bg-white border border-slate-200/60 shadow-sm text-slate-600 hover:shadow-md'
   } ${className}`}>
     {children}
   </div>
 );
 
+// Logo con fallback a ícono si la imagen no carga
+const LogoBox = ({ logoUrl, icon: Icon, iconColor = "", logoBg = "bg-white", logoPadding = "", logoFit = "object-contain", alt = "", isDark, rounded = "rounded-2xl" }) => {
+  const [err, setErr] = useState(false);
+  const border = isDark ? 'border-slate-700' : 'border-slate-100';
+
+  if (logoUrl && !err) {
+    return (
+      <div className={`w-14 h-14 ${rounded} border flex items-center justify-center shadow-sm overflow-hidden ${border} ${logoBg} ${logoPadding}`}>
+        <img src={logoUrl} alt={alt} onError={() => setErr(true)} className={`w-full h-full ${logoFit}`} />
+      </div>
+    );
+  }
+
+  const FallbackIcon = Icon || Layers;
+  return (
+    <div className={`w-14 h-14 ${rounded} border flex items-center justify-center shadow-sm ${border} ${isDark ? 'bg-slate-800' : 'bg-white'}`}>
+      <FallbackIcon className={`w-7 h-7 ${iconColor || (isDark ? 'text-slate-300' : 'text-slate-500')}`} />
+    </div>
+  );
+};
+
 const SocialButton = ({ icon: Icon, href, label, hoverColorClass, iconClassName = "", isDark }) => (
-  <a 
-    href={href} 
-    target="_blank" 
+  <a
+    href={href}
+    target="_blank"
     rel="noreferrer"
     className={`group flex items-center justify-center w-12 h-12 rounded-2xl border transition-all duration-300 ${
       isDark
@@ -183,35 +241,51 @@ const SocialButton = ({ icon: Icon, href, label, hoverColorClass, iconClassName 
   </a>
 );
 
+// Foto de perfil con fallback a iniciales
+const Avatar = ({ isDark }) => {
+  const [err, setErr] = useState(false);
+  return (
+    <div className="shrink-0">
+      <div className={`w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden shadow-lg ${isDark ? 'ring-2 ring-slate-700' : 'ring-2 ring-white shadow-slate-300/60'}`}>
+        {!err ? (
+          <img src="/perfil.jpg" alt="Mario Nicolas Piva" onError={() => setErr(true)} className="w-full h-full object-cover" />
+        ) : (
+          <div className={`w-full h-full flex items-center justify-center text-2xl font-bold ${isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-500'}`}>NP</div>
+        )}
+      </div>
+    </div>
+  );
+};
+
 // --- NAVBAR FLOTANTE CON TEMA ---
 const Navbar = ({ isDark, toggleTheme }) => (
   <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-[400px] sm:w-auto">
     <div className={`flex items-center justify-between sm:justify-start gap-1 sm:gap-2 px-3 py-2 sm:px-6 sm:py-3 backdrop-blur-xl border shadow-lg rounded-full transition-all duration-300 ${
-      isDark 
-        ? 'bg-slate-900/70 border-slate-800/50 shadow-slate-900/50' 
+      isDark
+        ? 'bg-slate-900/70 border-slate-800/50 shadow-slate-900/50'
         : 'bg-white/50 border-white/40 shadow-slate-200/40 ring-1 ring-slate-200/50'
     }`}>
       {['Experiencia', 'Proyectos', 'Sobre mí', 'Contacto'].map((item) => (
-        <a 
+        <a
           key={item}
           href={`#${item === 'Sobre mí' ? 'about' : item === 'Contacto' ? 'contact' : item === 'Experiencia' ? 'experience' : 'projects'}`}
           className={`px-2 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-all whitespace-nowrap ${
-            isDark 
-              ? 'text-slate-300 hover:text-white hover:bg-slate-800/50' 
+            isDark
+              ? 'text-slate-300 hover:text-white hover:bg-slate-800/50'
               : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
           }`}
         >
           {item}
         </a>
       ))}
-      
+
       <div className={`w-px h-4 mx-1 ${isDark ? 'bg-slate-700' : 'bg-slate-300'}`}></div>
-      
-      <button 
+
+      <button
         onClick={toggleTheme}
         className={`p-1.5 sm:p-2 rounded-full transition-all duration-300 ${
-          isDark 
-            ? 'text-white hover:bg-slate-800/50' 
+          isDark
+            ? 'text-white hover:bg-slate-800/50'
             : 'text-slate-500 hover:text-amber-500 hover:bg-amber-50/50'
         }`}
         aria-label="Toggle theme"
@@ -228,156 +302,181 @@ export default function App() {
   const toggleTheme = () => setIsDark(!isDark);
 
   return (
-    <div className={`min-h-screen font-sans selection:bg-blue-100 selection:text-blue-900 pb-20 pt-20 transition-colors duration-300 ${
+    <div className={`relative min-h-screen font-sans selection:bg-blue-100 selection:text-blue-900 pb-20 pt-20 transition-colors duration-300 ${
       isDark ? 'bg-[#0a0a0a] text-slate-100' : 'bg-[#F5F5F7] text-slate-900'
     }`}>
-      
+
+      {/* GLOW DE FONDO SUTIL */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] overflow-hidden -z-0">
+        <div className={`absolute left-1/2 -translate-x-1/2 -top-40 w-[720px] h-[420px] rounded-full blur-3xl ${
+          isDark ? 'bg-blue-600/10' : 'bg-blue-400/20'
+        }`}></div>
+      </div>
+
       {/* NAVBAR */}
       <Navbar isDark={isDark} toggleTheme={toggleTheme} />
 
-      {/* HEADER / HERO */}
-      <div id="hero" className="max-w-3xl mx-auto px-6 pt-12 pb-12 scroll-mt-32">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
-          <div>
-            <h1 className={`text-4xl md:text-5xl font-bold tracking-tight mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
-              {DATA.name}
-            </h1>
-            
-            {/* ROL + BADGE DE DISPONIBILIDAD */}
-            <div className="flex flex-wrap items-center gap-3 mb-2 md:mb-0">
-              <p className={`text-xl font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{DATA.role}</p>
-              
-              <a 
-                href={DATA.social.linkedin} 
-                target="_blank" 
-                rel="noreferrer"
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border transition-colors cursor-pointer hover:shadow-sm ${
-                  isDark 
-                    ? 'bg-emerald-900/30 text-emerald-400 border-emerald-800 hover:bg-emerald-900/50' 
-                    : 'bg-emerald-100/80 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                }`}
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                Disponible para trabajar
-              </a>
+      <div className="relative z-10">
+        {/* HEADER / HERO */}
+        <div id="hero" className="max-w-3xl mx-auto px-6 pt-12 pb-12 scroll-mt-32">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+            <div className="flex items-center gap-5">
+              <Avatar isDark={isDark} />
+              <div>
+                <h1 className={`text-4xl md:text-5xl font-bold tracking-tight mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  {DATA.name}
+                </h1>
+
+                {/* ROL + BADGE DE DISPONIBILIDAD */}
+                <div className="flex flex-wrap items-center gap-3 mb-2 md:mb-0">
+                  <p className={`text-xl font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{DATA.role}</p>
+
+                  <a
+                    href={DATA.social.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border transition-colors cursor-pointer hover:shadow-sm ${
+                      isDark
+                        ? 'bg-emerald-900/30 text-emerald-400 border-emerald-800 hover:bg-emerald-900/50'
+                        : 'bg-emerald-100/80 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                    }`}
+                  >
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    Disponible para trabajar
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* ID "contact" para el scroll hacia las redes */}
+            <div id="contact" className="flex gap-3 scroll-mt-32">
+              <SocialButton icon={Github} href={DATA.social.github} label="GitHub" hoverColorClass="hover:bg-black hover:border-black" isDark={isDark} />
+              <SocialButton icon={Linkedin} href={DATA.social.linkedin} label="LinkedIn" hoverColorClass="hover:bg-[#0077b5] hover:border-[#0077b5]" isDark={isDark} />
+              <SocialButton icon={Mail} href={DATA.social.email} label="Email" hoverColorClass="hover:bg-[#EA4335] hover:border-[#EA4335]" isDark={isDark} />
+              <SocialButton icon={WhatsappIcon} href={DATA.social.whatsapp} label="WhatsApp" hoverColorClass="hover:bg-[#25D366] hover:border-[#25D366]" isDark={isDark} />
             </div>
           </div>
-          
-          {/* ID "contact" para el scroll hacia las redes */}
-          <div id="contact" className="flex gap-3 scroll-mt-32">
-            <SocialButton icon={Github} href={DATA.social.github} label="GitHub" hoverColorClass="hover:bg-black hover:border-black" isDark={isDark} />
-            <SocialButton icon={Linkedin} href={DATA.social.linkedin} label="LinkedIn" hoverColorClass="hover:bg-[#0077b5] hover:border-[#0077b5]" isDark={isDark} />
-            <SocialButton icon={Mail} href={DATA.social.email} label="Email" hoverColorClass="hover:bg-[#EA4335] hover:border-[#EA4335]" isDark={isDark} />
-            <SocialButton icon={WhatsappIcon} href={DATA.social.whatsapp} label="WhatsApp" hoverColorClass="hover:bg-[#25D366] hover:border-[#25D366]" isDark={isDark} />
-          </div>
+          <p className={`text-lg leading-relaxed max-w-xl ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            {DATA.bio}
+          </p>
         </div>
-        <p className={`text-lg leading-relaxed max-w-xl ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-          {DATA.bio}
-        </p>
-      </div>
 
-      <div className="max-w-3xl mx-auto px-6 space-y-8">
-        
-        {/* EXPERIENCIA */}
-        <section id="experience" className="scroll-mt-32">
-          <h2 className={`text-sm font-bold uppercase tracking-wider mb-6 ml-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Experiencia</h2>
-          <div className="space-y-4">
-            {DATA.experience.map((job, i) => (
-              <Card key={i} className="group cursor-default relative overflow-hidden" isDark={isDark}>
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
-                  <div className="flex gap-4">
-                    {/* LOGO DE LA EMPRESA */}
-                    <a href={job.link} target="_blank" rel="noreferrer" className="shrink-0 transition-transform hover:scale-105">
-                      <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center shadow-sm overflow-hidden ${isDark ? 'border-slate-700' : 'border-slate-100'} ${job.logoBg} ${job.logoPadding}`}>
-                        <img src={job.logoUrl} alt={`${job.company} logo`} className={`w-full h-full ${job.logoFit}`} />
+        <div className="max-w-3xl mx-auto px-6 space-y-8">
+
+          {/* EXPERIENCIA */}
+          <section id="experience" className="scroll-mt-32">
+            <h2 className={`text-sm font-bold uppercase tracking-wider mb-6 ml-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Experiencia</h2>
+            <div className="space-y-4">
+              {DATA.experience.map((job, i) => (
+                <Card key={i} className="group cursor-default relative overflow-hidden" isDark={isDark}>
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+                    <div className="flex gap-4">
+                      {/* LOGO DE LA EMPRESA */}
+                      <a href={job.link} target="_blank" rel="noreferrer" className="shrink-0 transition-transform hover:scale-105">
+                        <LogoBox
+                          logoUrl={job.logoUrl}
+                          icon={job.icon}
+                          iconColor={job.iconColor}
+                          logoBg={job.logoBg}
+                          logoPadding={job.logoPadding}
+                          logoFit={job.logoFit}
+                          alt={`${job.company} logo`}
+                          isDark={isDark}
+                        />
+                      </a>
+
+                      <div>
+                        <h3 className={`text-lg font-bold group-hover:text-blue-500 transition-colors flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
+                          <a href={job.link} target="_blank" rel="noreferrer">{job.company}</a>
+                          <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity text-blue-500" />
+                        </h3>
+                        <p className={isDark ? 'text-slate-400' : 'text-slate-500 font-medium'}>{job.role}</p>
                       </div>
-                    </a>
-                    
-                    <div>
-                      <h3 className={`text-lg font-bold group-hover:text-blue-500 transition-colors flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
-                        <a href={job.link} target="_blank" rel="noreferrer">{job.company}</a>
-                        <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity text-blue-500" />
-                      </h3>
-                      <p className={isDark ? 'text-slate-400' : 'text-slate-500 font-medium'}>{job.role}</p>
                     </div>
+                    <span className={`text-sm font-medium px-3 py-1 rounded-full border self-start whitespace-nowrap ${
+                      isDark ? 'bg-slate-800 text-slate-400 border-slate-700' : 'bg-slate-100 text-slate-500 border-slate-200'
+                    }`}>
+                      {job.period}
+                    </span>
                   </div>
-                  <span className={`text-sm font-medium px-3 py-1 rounded-full border self-start whitespace-nowrap ${
-                    isDark ? 'bg-slate-800 text-slate-400 border-slate-700' : 'bg-slate-100 text-slate-500 border-slate-200'
-                  }`}>
-                    {job.period}
-                  </span>
-                </div>
-                <p className={`leading-relaxed mb-5 text-sm md:text-base ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                  {job.desc}
-                </p>
-                <div className="flex flex-wrap pt-1">
-                  {job.tags.map(tag => <Badge key={tag} isDark={isDark}>{tag}</Badge>)}
-                </div>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        {/* PROYECTOS */}
-        <section id="projects" className="scroll-mt-32">
-          <h2 className={`text-sm font-bold uppercase tracking-wider mb-6 ml-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Proyectos Destacados</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {DATA.projects.map((project, i) => (
-              <a key={i} href={project.link} target="_blank" rel="noreferrer" className="block group">
-                <Card className="h-full hover:-translate-y-1 hover:shadow-lg transition-all duration-300" isDark={isDark}>
-                  {/* LOGO O ÍCONO */}
-                  {project.logoUrl ? (
-                    <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 overflow-hidden border shadow-sm ${
-                      isDark ? 'border-slate-700' : 'border-slate-100'
-                    } ${project.logoBg || 'bg-white'}`}>
-                      <img src={project.logoUrl} alt={project.title} className={`w-full h-full ${project.logoFit || 'object-contain'}`} />
-                    </div>
-                  ) : (
-                    <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${project.color || 'bg-slate-100 text-slate-600'}`}>
-                      <Layers size={28} />
-                    </div>
-                  )}
-                  
-                  <h3 className={`text-lg font-bold mb-2 flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
-                    {project.title}
-                    <ArrowUpRight size={16} className={`transition-colors ${isDark ? 'text-slate-500 group-hover:text-slate-300' : 'text-slate-300 group-hover:text-slate-900'}`} />
-                  </h3>
-                  <div className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                    {project.desc}
+                  <p className={`leading-relaxed mb-5 text-sm md:text-base ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    {job.desc}
+                  </p>
+                  <div className="flex flex-wrap pt-1">
+                    {job.tags.map(tag => <Badge key={tag} isDark={isDark}>{tag}</Badge>)}
                   </div>
                 </Card>
-              </a>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
 
-        {/* SOBRE MÍ */}
-        <section id="about" className="scroll-mt-32 mb-12">
-          <div className={`rounded-3xl p-8 border shadow-sm transition-all duration-300 ${
-            isDark 
-              ? 'bg-[#171717] border-slate-800' 
-              : 'bg-white border-slate-200/60'
-          }`}>
-             <h2 className={`text-xl font-bold mb-6 flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center ${isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-100 text-slate-600'}`}>
-                  <User size={18} />
-                </span>
-                Sobre mí
-             </h2>
-             <div className={`leading-relaxed text-base md:text-lg ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-                {DATA.aboutText}
-             </div>
-          </div>
-        </section>
+          {/* PROYECTOS */}
+          <section id="projects" className="scroll-mt-32">
+            <h2 className={`text-sm font-bold uppercase tracking-wider mb-6 ml-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Proyectos Destacados</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {DATA.projects.map((project, i) => (
+                <a key={i} href={project.link} target="_blank" rel="noreferrer" className="block group">
+                  <Card className="h-full hover:-translate-y-1 hover:shadow-lg transition-all duration-300" isDark={isDark}>
+                    {/* LOGO O ÍCONO */}
+                    <div className="mb-4">
+                      <LogoBox
+                        logoUrl={project.logoUrl}
+                        icon={project.icon}
+                        iconColor={project.iconColor}
+                        logoBg={project.logoBg}
+                        logoFit={project.logoFit}
+                        alt={project.title}
+                        isDark={isDark}
+                        rounded="rounded-xl"
+                      />
+                    </div>
 
-        {/* FOOTER */}
-        <footer className={`pt-8 pb-1 border-t text-center text-sm ${isDark ? 'border-slate-800 text-slate-500' : 'border-slate-200 text-slate-400'}`}>
-          <p>© {new Date().getFullYear()} Nicolas Piva. Construido con mate de por medio.</p>
-        </footer>
+                    <h3 className={`text-lg font-bold mb-2 flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
+                      {project.title}
+                      <ArrowUpRight size={16} className={`transition-colors ${isDark ? 'text-slate-500 group-hover:text-slate-300' : 'text-slate-300 group-hover:text-slate-900'}`} />
+                    </h3>
+                    <div className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                      {project.desc}
+                    </div>
+                    {project.tags && (
+                      <div className="flex flex-wrap mt-4">
+                        {project.tags.map(tag => <Badge key={tag} isDark={isDark}>{tag}</Badge>)}
+                      </div>
+                    )}
+                  </Card>
+                </a>
+              ))}
+            </div>
+          </section>
 
+          {/* SOBRE MÍ */}
+          <section id="about" className="scroll-mt-32 mb-12">
+            <div className={`rounded-3xl p-8 border shadow-sm transition-all duration-300 ${
+              isDark
+                ? 'bg-[#171717] border-slate-800'
+                : 'bg-white border-slate-200/60'
+            }`}>
+               <h2 className={`text-xl font-bold mb-6 flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
+                  <span className={`w-8 h-8 rounded-full flex items-center justify-center ${isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-100 text-slate-600'}`}>
+                    <User size={18} />
+                  </span>
+                  Sobre mí
+               </h2>
+               <div className={`leading-relaxed text-base md:text-lg ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                  {DATA.aboutText}
+               </div>
+            </div>
+          </section>
+
+          {/* FOOTER */}
+          <footer className={`pt-8 pb-1 border-t text-center text-sm ${isDark ? 'border-slate-800 text-slate-500' : 'border-slate-200 text-slate-400'}`}>
+            <p>© {new Date().getFullYear()} Nicolas Piva. Construido con mate de por medio.</p>
+          </footer>
+
+        </div>
       </div>
     </div>
   );
