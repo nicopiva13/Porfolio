@@ -9,23 +9,6 @@ const WhatsappIcon = ({ size = 20, className = "" }) => (
   </svg>
 );
 
-const GooglePlayIcon = ({ className = "" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className={className} fill="currentColor">
-    <path fill="#00C1F5" d="M369.34 238.45 106.12 6.55C99.8 1 91.07-1.16 83.17 1.04L323.08 277.9l46.26-39.45z"/>
-    <path fill="#00E26B" d="M323.08 277.9 83.17 510.96c7.9 2.2 16.63.04 22.95-5.51l263.22-231.9-46.26-35.65z"/>
-    <path fill="#FF3A44" d="M432.8 288.58l-63.46-50.13-46.26 39.45 46.26 35.65 63.46-48.9c9.55-7.35 9.55-21.72 0-29.07z"/>
-    <path fill="#FFC100" d="M83.17 1.04C74.3 3.52 68 11.55 68 21.08v469.83c0 9.53 6.3 17.56 15.17 20.05l239.91-233.06L83.17 1.04z"/>
-  </svg>
-);
-
-// Icono personalizado de Mate
-const MateIcon = ({ className = "" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
-    <path d="M2,11.5C2,15.64 5.36,19 9.5,19C11.38,19 13.08,18.3 14.41,17.14L16.29,19L17.71,17.59L15.82,15.7C16.56,14.47 17,13.03 17,11.5H2M18.67,3C18.67,3 20.33,7 15.67,9H17.21C20.91,7.21 21.5,3 21.5,3H18.67Z" />
-    <path d="M12.5,3L14.3,3L11.5,9H9.7L12.5,3Z" />
-  </svg>
-);
-
 // --- SISTEMA DE COLORES PARA TAGS (ADAPTABLE A DARK MODE) ---
 const TAG_COLORS = {
   "Flutter": "text-sky-600 bg-sky-100 border-sky-200",
@@ -56,7 +39,7 @@ const TAG_COLORS = {
 const DATA = {
   name: "Mario Nicolas Piva",
   role: "Full Stack Developer",
-  bio: "+3 años construyendo y manteniendo aplicaciones web en producción. Especializado en PHP/Laravel, React, Angular y Node.js. Co-fundador de DoctaInnova, donde desarrollo productos SaaS y de e-commerce propios 🧉🇦🇷.",
+  bio: "+3 años construyendo y manteniendo aplicaciones web en producción. Especializado en PHP/Laravel, React, Angular y Node.js. Co-fundador de DoctaInnova, donde desarrollo productos SaaS y de e-commerce propios 🇦🇷.",
   location: "Argentina",
   aboutText: (
     <>
@@ -72,9 +55,9 @@ const DATA = {
         (PHP/Laravel, Node.js, PostgreSQL) como de crear experiencias mobile fluidas con Flutter.
       </p>
       <p>
-        Más allá de la pantalla, soy un apasionado del mate <MateIcon className="inline-block w-5 h-5 text-amber-700 align-text-bottom mb-0.5" /> (de ahí nació <span className="font-semibold">Sumate</span>).
-        Creo firmemente que la tecnología debe servir para conectar a las personas, no para aislarlas.
-        Mi objetivo es seguir construyendo herramientas que, como un buen mate, se compartan y se disfruten.
+        Más allá de la pantalla, soy fanático del <span className="font-semibold">gimnasio</span> y de <span className="font-semibold">viajar</span>: son mi forma de despejar la cabeza y volver al código con más energía.
+        Creo que la tecnología existe para resolver problemas reales y hacerle la vida más simple a las personas y a los negocios.
+        Mi objetivo es seguir construyendo productos que aporten valor y que disfrute mantener y hacer crecer.
       </p>
     </>
   ),
@@ -96,20 +79,6 @@ const DATA = {
       tags: ["React", "Next.js", "Laravel", "PHP", "Flutter", "PostgreSQL"]
     },
     {
-      company: "Sumate",
-      role: "Co-Founder & Lead Developer",
-      period: "2025 — Actualidad",
-      logoUrl: "https://www.appsumate.com/logo.png",
-      link: "https://www.appsumate.com",
-      icon: MateIcon,
-      iconColor: "text-amber-600",
-      desc: "Red social mobile geolocalizada para la comunidad matera: permite encontrar rondas de mate cercanas, organizar encuentros reales y conectar con otros usuarios en tiempo real, con validación de identidad para mayor seguridad.",
-      tags: ["Flutter", "Go", "PostgreSQL", "Firebase"],
-      logoBg: "bg-white",
-      logoPadding: "p-0",
-      logoFit: "object-cover"
-    },
-    {
       company: "Maser Informática",
       role: "Full Stack Developer",
       period: "2023 — Actualidad",
@@ -129,6 +98,10 @@ const DATA = {
       title: "Tiendoo",
       desc: "Plataforma de e-commerce para pymes con un asistente de ventas por IA que vende 24/7, cobros con Mercado Pago e integración con logística (Andreani, OCA, Correo).",
       link: "https://tiendoo.app",
+      logoUrl: "/tiendoo-logo.png",
+      logoBg: "bg-white",
+      logoFit: "object-contain",
+      logoPadding: "p-1.5",
       icon: ShoppingBag,
       iconColor: "text-emerald-500",
       tags: ["Next.js", "APIs REST", "Mercado Pago", "IA"]
@@ -137,6 +110,10 @@ const DATA = {
       title: "GymAr",
       desc: "Software SaaS de gestión para gimnasios: administración de socios, cuotas, control de accesos y métricas. Disponible como PWA instalable en el celular.",
       link: "https://gymar.app",
+      logoUrl: "/gymar-logo.png",
+      logoBg: "bg-white",
+      logoFit: "object-contain",
+      logoPadding: "p-1.5",
       icon: Dumbbell,
       iconColor: "text-rose-500",
       tags: ["React", "TypeScript", "PHP", "Cloudflare", "PWA"]
@@ -145,27 +122,13 @@ const DATA = {
       title: "Coronel Mayorista",
       desc: "Plataforma de comercio electrónico B2B integral. Gestión de catálogo masivo, pedidos mayoristas y logística en tiempo real para optimizar la cadena de suministro.",
       link: "https://coronelmayorista.com/",
-      logoUrl: "https://coronelmayorista.com/assets/img/logoFPT.png",
+      logoUrl: "/coronellogo.png",
       logoBg: "bg-white",
       logoFit: "object-contain",
+      logoPadding: "p-2",
       icon: Boxes,
       iconColor: "text-slate-500",
       tags: ["PHP", "Laravel", "Angular"]
-    },
-    {
-      title: "Sumate (App)",
-      desc: (
-        <span>
-          App social para conectar a personas amantes del mate: encontrá compañeros, organizá rondas y descubrí nuevos lugares. Disponible en <span className="font-semibold">Google Play</span> <GooglePlayIcon className="inline-block w-4 h-4 ml-0.5 -mt-0.5 align-middle" />
-        </span>
-      ),
-      link: "https://www.appsumate.com/",
-      logoUrl: "https://www.appsumate.com/logo.png",
-      logoBg: "bg-white",
-      logoFit: "object-cover",
-      icon: MateIcon,
-      iconColor: "text-amber-600",
-      tags: ["Flutter", "Go", "PostgreSQL"]
     }
   ]
 };
@@ -427,6 +390,7 @@ export default function App() {
                         icon={project.icon}
                         iconColor={project.iconColor}
                         logoBg={project.logoBg}
+                        logoPadding={project.logoPadding}
                         logoFit={project.logoFit}
                         alt={project.title}
                         isDark={isDark}
@@ -473,7 +437,7 @@ export default function App() {
 
           {/* FOOTER */}
           <footer className={`pt-8 pb-1 border-t text-center text-sm ${isDark ? 'border-slate-800 text-slate-500' : 'border-slate-200 text-slate-400'}`}>
-            <p>© {new Date().getFullYear()} Nicolas Piva. Construido con mate de por medio.</p>
+            <p>© {new Date().getFullYear()} Mario Nicolas Piva · Full Stack Developer</p>
           </footer>
 
         </div>
