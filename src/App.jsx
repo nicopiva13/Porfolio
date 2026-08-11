@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Github, Linkedin, Mail, ArrowUpRight, Layers, Sun, Moon, User, Code2, Dumbbell, ShoppingBag, Boxes } from 'lucide-react';
 
 // --- ÍCONOS CUSTOM ---
@@ -23,7 +23,6 @@ const TAG_COLORS = {
   "PHP": "text-indigo-700 bg-indigo-100 border-indigo-200",
   "Laravel": "text-rose-700 bg-rose-100 border-rose-200",
   "SQL": "text-orange-700 bg-orange-100 border-orange-200",
-  ".NET": "text-violet-700 bg-violet-100 border-violet-200",
   "Next.js": "text-slate-800 bg-slate-100 border-slate-300",
   "TypeScript": "text-blue-700 bg-blue-100 border-blue-200",
   "Tailwind": "text-cyan-700 bg-cyan-100 border-cyan-200",
@@ -31,36 +30,17 @@ const TAG_COLORS = {
   "Mercado Pago": "text-sky-700 bg-sky-100 border-sky-200",
   "PWA": "text-teal-700 bg-teal-100 border-teal-200",
   "IA": "text-purple-700 bg-purple-100 border-purple-200",
+  "AI": "text-purple-700 bg-purple-100 border-purple-200",
   "APIs REST": "text-slate-700 bg-slate-100 border-slate-200",
+  "REST APIs": "text-slate-700 bg-slate-100 border-slate-200",
   "default": "text-slate-600 bg-slate-100 border-slate-200"
 };
 
-// --- DATOS ---
+// --- DATOS ESTÁTICOS (no dependen del idioma) ---
 const DATA = {
   name: "Mario Nicolas Piva",
   role: "Full Stack Developer",
-  bio: "+3 años construyendo y manteniendo aplicaciones web en producción. Especializado en PHP/Laravel, React, Angular y Node.js. Co-fundador de DoctaInnova, donde desarrollo productos SaaS y de e-commerce propios 🇦🇷.",
   location: "Argentina",
-  aboutText: (
-    <>
-      <p className="mb-4">
-        Me llamo Mario Nicolas, pero me dicen <span className="font-semibold">Nico</span>.
-        Empecé a programar hace más de 3 años, cuando descubrí que con líneas de código podía resolver problemas reales.
-        Hoy combino mi trabajo como Full Stack Developer con mi rol de co-fundador en <span className="font-semibold">DoctaInnova</span>,
-        donde construyo productos propios como <span className="font-semibold">Tiendoo</span> y <span className="font-semibold">GymAr</span>.
-      </p>
-      <p className="mb-4">
-        Mi carrera fue un viaje desde el soporte TI hasta el desarrollo full stack. Trabajé con empresas como <span className="font-semibold">Alpha Química</span> y <span className="font-semibold">Maser Informática</span>,
-        modernizando sus sistemas y llevando sus operaciones a producción. Disfruto tanto del backend y las bases de datos
-        (PHP/Laravel, Node.js, PostgreSQL) como de crear experiencias mobile fluidas con Flutter.
-      </p>
-      <p>
-        Más allá de la pantalla, soy fanático del <span className="font-semibold">gimnasio</span> y de <span className="font-semibold">viajar</span>: son mi forma de despejar la cabeza y volver al código con más energía.
-        Creo que la tecnología existe para resolver problemas reales y hacerle la vida más simple a las personas y a los negocios.
-        Mi objetivo es seguir construyendo productos que aporten valor y que disfrute mantener y hacer crecer.
-      </p>
-    </>
-  ),
   social: {
     github: "https://github.com/nicopiva13",
     linkedin: "https://www.linkedin.com/in/nicolaspiva/",
@@ -71,23 +51,19 @@ const DATA = {
     {
       company: "DoctaInnova",
       role: "Co-Founder & Full Stack Developer",
-      period: "2026 — Actualidad",
       link: "https://doctainnova.com",
       icon: Code2,
       iconColor: "text-blue-500",
-      desc: "Estudio de desarrollo co-fundado. Construyo productos SaaS y de e-commerce propios (Tiendoo, GymAr) y soluciones a medida para pymes: tiendas online, sistemas de gestión y sitios institucionales, de punta a punta.",
       tags: ["React", "Next.js", "Laravel", "PHP", "Flutter", "PostgreSQL"]
     },
     {
       company: "Maser Informática",
       role: "Full Stack Developer",
-      period: "2023 — Actualidad",
       logoUrl: "https://www.maserinformatica.com/assets/img/logo.png",
       link: "https://www.maserinformatica.com/index.php",
       icon: Code2,
       iconColor: "text-sky-500",
-      desc: "Desarrollo y mantenimiento de sistemas de gestión empresarial y plataformas de e-commerce. Diseño de APIs REST, integraciones con terceros y despliegues estables en producción, asegurando la continuidad operativa.",
-      tags: ["Angular", "React", "Node.js", "PHP", "Laravel", "SQL", ".NET"],
+      tags: ["Angular", "React", "Node.js", "PHP", "Laravel", "SQL"],
       logoBg: "bg-[#1565C0]",
       logoPadding: "p-2",
       logoFit: "object-contain"
@@ -96,7 +72,6 @@ const DATA = {
   projects: [
     {
       title: "Tiendoo",
-      desc: "Plataforma de e-commerce para pymes con un asistente de ventas por IA que vende 24/7, cobros con Mercado Pago e integración con logística (Andreani, OCA, Correo).",
       link: "https://tiendoo.app",
       logoUrl: "/tiendoo-logo.png",
       logoBg: "bg-white",
@@ -108,7 +83,6 @@ const DATA = {
     },
     {
       title: "GymAr",
-      desc: "Software SaaS de gestión para gimnasios: administración de socios, cuotas, control de accesos y métricas. Disponible como PWA instalable en el celular.",
       link: "https://gymar.app",
       logoUrl: "/gymar-logo.png",
       logoBg: "bg-white",
@@ -120,7 +94,6 @@ const DATA = {
     },
     {
       title: "Coronel Mayorista",
-      desc: "Plataforma de comercio electrónico B2B integral. Gestión de catálogo masivo, pedidos mayoristas y logística en tiempo real para optimizar la cadena de suministro.",
       link: "https://coronelmayorista.com/",
       logoUrl: "/coronellogo.png",
       logoBg: "bg-white",
@@ -131,6 +104,110 @@ const DATA = {
       tags: ["PHP", "Laravel", "Angular"]
     }
   ]
+};
+
+// --- TRADUCCIONES (ES / EN) ---
+const CONTENT = {
+  es: {
+    langLabel: "ES",
+    nav: [
+      { label: "Experiencia", href: "#experience" },
+      { label: "Proyectos", href: "#projects" },
+      { label: "Sobre mí", href: "#about" },
+      { label: "Contacto", href: "#contact" }
+    ],
+    availability: "Disponible para trabajar",
+    bio: "+3 años construyendo y manteniendo aplicaciones web en producción. Especializado en PHP/Laravel, React, Angular y Node.js. Co-fundador de DoctaInnova, donde desarrollo productos SaaS y de e-commerce propios 🇦🇷.",
+    sectionExperience: "Experiencia",
+    sectionProjects: "Proyectos Destacados",
+    sectionAbout: "Sobre mí",
+    about: (
+      <>
+        <p className="mb-4">
+          Me llamo Mario Nicolas, pero me dicen <span className="font-semibold">Nico</span>.
+          Empecé a programar hace más de 3 años, cuando descubrí que con líneas de código podía resolver problemas reales.
+          Hoy combino mi trabajo como Full Stack Developer con mi rol de co-fundador en <span className="font-semibold">DoctaInnova</span>,
+          donde construyo productos propios como <span className="font-semibold">Tiendoo</span> y <span className="font-semibold">GymAr</span>.
+        </p>
+        <p className="mb-4">
+          Mi carrera fue un viaje desde el soporte TI hasta el desarrollo full stack. Trabajé con empresas como <span className="font-semibold">Alpha Química</span> y <span className="font-semibold">Maser Informática</span>,
+          modernizando sus sistemas y llevando sus operaciones a producción. Disfruto tanto del backend y las bases de datos
+          (PHP/Laravel, Node.js, PostgreSQL) como de crear experiencias mobile fluidas con Flutter.
+        </p>
+        <p>
+          Más allá de la pantalla, soy fanático del <span className="font-semibold">gimnasio</span> y de <span className="font-semibold">viajar</span>: son mi forma de despejar la cabeza y volver al código con más energía.
+          Creo que la tecnología existe para resolver problemas reales y hacerle la vida más simple a las personas y a los negocios.
+          Mi objetivo es seguir construyendo productos que aporten valor y que disfrute mantener y hacer crecer.
+        </p>
+      </>
+    ),
+    experience: [
+      {
+        period: "2026 — Actualidad",
+        desc: "Estudio de desarrollo co-fundado. Construyo productos SaaS y de e-commerce propios (Tiendoo, GymAr) y soluciones a medida para pymes: tiendas online, sistemas de gestión y sitios institucionales, de punta a punta."
+      },
+      {
+        period: "2023 — Actualidad",
+        desc: "Desarrollo y mantenimiento de sistemas de gestión empresarial y plataformas de e-commerce. Diseño de APIs REST, integraciones con terceros y despliegues estables en producción, asegurando la continuidad operativa."
+      }
+    ],
+    projects: [
+      { desc: "Plataforma de e-commerce para pymes con un asistente de ventas por IA que vende 24/7, cobros con Mercado Pago e integración con logística (Andreani, OCA, Correo)." },
+      { desc: "Software SaaS de gestión para gimnasios: administración de socios, cuotas, control de accesos y métricas. Disponible como PWA instalable en el celular." },
+      { desc: "Plataforma de comercio electrónico B2B integral. Gestión de catálogo masivo, pedidos mayoristas y logística en tiempo real para optimizar la cadena de suministro." }
+    ],
+    footerRole: "Full Stack Developer"
+  },
+  en: {
+    langLabel: "EN",
+    nav: [
+      { label: "Experience", href: "#experience" },
+      { label: "Projects", href: "#projects" },
+      { label: "About", href: "#about" },
+      { label: "Contact", href: "#contact" }
+    ],
+    availability: "Available for work",
+    bio: "3+ years building and maintaining production web applications. Specialized in PHP/Laravel, React, Angular and Node.js. Co-founder of DoctaInnova, where I build my own SaaS and e-commerce products 🇦🇷.",
+    sectionExperience: "Experience",
+    sectionProjects: "Featured Projects",
+    sectionAbout: "About Me",
+    about: (
+      <>
+        <p className="mb-4">
+          My name is Mario Nicolas, but everyone calls me <span className="font-semibold">Nico</span>.
+          I started programming more than 3 years ago, when I discovered I could solve real problems with lines of code.
+          Today I combine my work as a Full Stack Developer with my role as co-founder at <span className="font-semibold">DoctaInnova</span>,
+          where I build my own products like <span className="font-semibold">Tiendoo</span> and <span className="font-semibold">GymAr</span>.
+        </p>
+        <p className="mb-4">
+          My career was a journey from IT support to full stack development. I worked with companies like <span className="font-semibold">Alpha Química</span> and <span className="font-semibold">Maser Informática</span>,
+          modernizing their systems and taking their operations to production. I enjoy backend and databases
+          (PHP/Laravel, Node.js, PostgreSQL) just as much as building smooth mobile experiences with Flutter.
+        </p>
+        <p>
+          Beyond the screen, I'm a fan of the <span className="font-semibold">gym</span> and <span className="font-semibold">traveling</span>: they're how I clear my head and come back to code with more energy.
+          I believe technology exists to solve real problems and make life simpler for people and businesses.
+          My goal is to keep building products that add value and that I enjoy maintaining and growing.
+        </p>
+      </>
+    ),
+    experience: [
+      {
+        period: "2026 — Present",
+        desc: "Co-founded development studio. I build my own SaaS and e-commerce products (Tiendoo, GymAr) and custom solutions for SMBs: online stores, management systems and institutional sites, end to end."
+      },
+      {
+        period: "2023 — Present",
+        desc: "Development and maintenance of business management systems and e-commerce platforms. REST API design, third-party integrations and stable production deployments, ensuring operational continuity."
+      }
+    ],
+    projects: [
+      { desc: "E-commerce platform for SMBs with an AI sales assistant that sells 24/7, Mercado Pago payments and shipping integration (Andreani, OCA, Correo)." },
+      { desc: "SaaS management software for gyms: member administration, fees, access control and metrics. Available as an installable PWA on mobile." },
+      { desc: "Comprehensive B2B e-commerce platform. Massive catalog management, wholesale orders and real-time logistics to optimize the supply chain." }
+    ],
+    footerRole: "Full Stack Developer"
+  }
 };
 
 // --- COMPONENTES ---
@@ -220,30 +297,44 @@ const Avatar = ({ isDark }) => {
   );
 };
 
-// --- NAVBAR FLOTANTE CON TEMA ---
-const Navbar = ({ isDark, toggleTheme }) => (
-  <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-[400px] sm:w-auto">
-    <div className={`flex items-center justify-between sm:justify-start gap-1 sm:gap-2 px-3 py-2 sm:px-6 sm:py-3 backdrop-blur-xl border shadow-lg rounded-full transition-all duration-300 ${
+// --- NAVBAR FLOTANTE CON TEMA + IDIOMA ---
+const Navbar = ({ isDark, toggleTheme, lang, toggleLang, navItems }) => (
+  <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-auto max-w-[95vw]">
+    <div className={`flex items-center flex-nowrap justify-center gap-0.5 sm:gap-2 px-2 py-2 sm:px-5 sm:py-3 backdrop-blur-xl border shadow-lg rounded-full transition-all duration-300 ${
       isDark
         ? 'bg-slate-900/70 border-slate-800/50 shadow-slate-900/50'
         : 'bg-white/50 border-white/40 shadow-slate-200/40 ring-1 ring-slate-200/50'
     }`}>
-      {['Experiencia', 'Proyectos', 'Sobre mí', 'Contacto'].map((item) => (
+      {navItems.map((item) => (
         <a
-          key={item}
-          href={`#${item === 'Sobre mí' ? 'about' : item === 'Contacto' ? 'contact' : item === 'Experiencia' ? 'experience' : 'projects'}`}
+          key={item.href}
+          href={item.href}
           className={`px-2 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-all whitespace-nowrap ${
             isDark
               ? 'text-slate-300 hover:text-white hover:bg-slate-800/50'
               : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
           }`}
         >
-          {item}
+          {item.label}
         </a>
       ))}
 
-      <div className={`w-px h-4 mx-1 ${isDark ? 'bg-slate-700' : 'bg-slate-300'}`}></div>
+      <div className={`w-px h-4 mx-0.5 sm:mx-1 ${isDark ? 'bg-slate-700' : 'bg-slate-300'}`}></div>
 
+      {/* TOGGLE DE IDIOMA */}
+      <button
+        onClick={toggleLang}
+        className={`px-2 py-1 rounded-full text-xs font-bold tracking-wide transition-all duration-300 ${
+          isDark
+            ? 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+            : 'text-slate-500 hover:text-blue-600 hover:bg-blue-50/50'
+        }`}
+        aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
+      >
+        {lang === 'es' ? 'EN' : 'ES'}
+      </button>
+
+      {/* TOGGLE DE TEMA */}
       <button
         onClick={toggleTheme}
         className={`p-1.5 sm:p-2 rounded-full transition-all duration-300 ${
@@ -260,9 +351,36 @@ const Navbar = ({ isDark, toggleTheme }) => (
 );
 
 export default function App() {
-  const [isDark, setIsDark] = useState(false);
+  // --- TEMA (con persistencia + preferencia del sistema) ---
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark') return true;
+    if (saved === 'light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
 
-  const toggleTheme = () => setIsDark(!isDark);
+  // --- IDIOMA (con persistencia + idioma del navegador) ---
+  const [lang, setLang] = useState(() => {
+    if (typeof window === 'undefined') return 'es';
+    const saved = localStorage.getItem('lang');
+    if (saved === 'es' || saved === 'en') return saved;
+    return (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  }, [isDark]);
+
+  useEffect(() => {
+    localStorage.setItem('lang', lang);
+    if (typeof document !== 'undefined') document.documentElement.lang = lang;
+  }, [lang]);
+
+  const toggleTheme = () => setIsDark(v => !v);
+  const toggleLang = () => setLang(v => (v === 'es' ? 'en' : 'es'));
+
+  const t = CONTENT[lang];
 
   return (
     <div className={`relative min-h-screen font-sans selection:bg-blue-100 selection:text-blue-900 pb-20 pt-20 transition-colors duration-300 ${
@@ -277,7 +395,7 @@ export default function App() {
       </div>
 
       {/* NAVBAR */}
-      <Navbar isDark={isDark} toggleTheme={toggleTheme} />
+      <Navbar isDark={isDark} toggleTheme={toggleTheme} lang={lang} toggleLang={toggleLang} navItems={t.nav} />
 
       <div className="relative z-10">
         {/* HEADER / HERO */}
@@ -308,7 +426,7 @@ export default function App() {
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                     </span>
-                    Disponible para trabajar
+                    {t.availability}
                   </a>
                 </div>
               </div>
@@ -323,7 +441,7 @@ export default function App() {
             </div>
           </div>
           <p className={`text-lg leading-relaxed max-w-xl ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-            {DATA.bio}
+            {t.bio}
           </p>
         </div>
 
@@ -331,7 +449,7 @@ export default function App() {
 
           {/* EXPERIENCIA */}
           <section id="experience" className="scroll-mt-32">
-            <h2 className={`text-sm font-bold uppercase tracking-wider mb-6 ml-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Experiencia</h2>
+            <h2 className={`text-sm font-bold uppercase tracking-wider mb-6 ml-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{t.sectionExperience}</h2>
             <div className="space-y-4">
               {DATA.experience.map((job, i) => (
                 <Card key={i} className="group cursor-default relative overflow-hidden" isDark={isDark}>
@@ -362,11 +480,11 @@ export default function App() {
                     <span className={`text-sm font-medium px-3 py-1 rounded-full border self-start whitespace-nowrap ${
                       isDark ? 'bg-slate-800 text-slate-400 border-slate-700' : 'bg-slate-100 text-slate-500 border-slate-200'
                     }`}>
-                      {job.period}
+                      {t.experience[i]?.period}
                     </span>
                   </div>
                   <p className={`leading-relaxed mb-5 text-sm md:text-base ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                    {job.desc}
+                    {t.experience[i]?.desc}
                   </p>
                   <div className="flex flex-wrap pt-1">
                     {job.tags.map(tag => <Badge key={tag} isDark={isDark}>{tag}</Badge>)}
@@ -378,7 +496,7 @@ export default function App() {
 
           {/* PROYECTOS */}
           <section id="projects" className="scroll-mt-32">
-            <h2 className={`text-sm font-bold uppercase tracking-wider mb-6 ml-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Proyectos Destacados</h2>
+            <h2 className={`text-sm font-bold uppercase tracking-wider mb-6 ml-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{t.sectionProjects}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {DATA.projects.map((project, i) => (
                 <a key={i} href={project.link} target="_blank" rel="noreferrer" className="block group">
@@ -403,7 +521,7 @@ export default function App() {
                       <ArrowUpRight size={16} className={`transition-colors ${isDark ? 'text-slate-500 group-hover:text-slate-300' : 'text-slate-300 group-hover:text-slate-900'}`} />
                     </h3>
                     <div className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                      {project.desc}
+                      {t.projects[i]?.desc}
                     </div>
                     {project.tags && (
                       <div className="flex flex-wrap mt-4">
@@ -427,17 +545,17 @@ export default function App() {
                   <span className={`w-8 h-8 rounded-full flex items-center justify-center ${isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-100 text-slate-600'}`}>
                     <User size={18} />
                   </span>
-                  Sobre mí
+                  {t.sectionAbout}
                </h2>
                <div className={`leading-relaxed text-base md:text-lg ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-                  {DATA.aboutText}
+                  {t.about}
                </div>
             </div>
           </section>
 
           {/* FOOTER */}
           <footer className={`pt-8 pb-1 border-t text-center text-sm ${isDark ? 'border-slate-800 text-slate-500' : 'border-slate-200 text-slate-400'}`}>
-            <p>© {new Date().getFullYear()} Mario Nicolas Piva · Full Stack Developer</p>
+            <p>© {new Date().getFullYear()} Mario Nicolas Piva · {t.footerRole}</p>
           </footer>
 
         </div>
