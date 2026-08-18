@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, ArrowUpRight, Layers, Sun, Moon, User, Code2, Dumbbell, ShoppingBag, Boxes } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUpRight, Layers, Sun, Moon, User, Code2, Dumbbell, ShoppingBag, Boxes, Sparkles } from 'lucide-react';
 
 // --- ÍCONOS CUSTOM ---
 
@@ -12,10 +12,7 @@ const WhatsappIcon = ({ size = 20, className = "" }) => (
 // --- SISTEMA DE COLORES PARA TAGS (ADAPTABLE A DARK MODE) ---
 const TAG_COLORS = {
   "Flutter": "text-sky-600 bg-sky-100 border-sky-200",
-  "Go": "text-cyan-700 bg-cyan-100 border-cyan-200",
   "PostgreSQL": "text-slate-700 bg-slate-100 border-slate-200",
-  "n8n": "text-rose-700 bg-rose-100 border-rose-200",
-  "Firebase": "text-amber-700 bg-amber-100 border-amber-200",
   "VPS": "text-gray-700 bg-gray-100 border-gray-200",
   "Angular": "text-red-700 bg-red-100 border-red-200",
   "React": "text-blue-700 bg-blue-100 border-blue-200",
@@ -25,21 +22,29 @@ const TAG_COLORS = {
   "SQL": "text-orange-700 bg-orange-100 border-orange-200",
   "Next.js": "text-slate-800 bg-slate-100 border-slate-300",
   "TypeScript": "text-blue-700 bg-blue-100 border-blue-200",
+  "JavaScript": "text-yellow-700 bg-yellow-100 border-yellow-200",
   "Tailwind": "text-cyan-700 bg-cyan-100 border-cyan-200",
   "Cloudflare": "text-orange-700 bg-orange-100 border-orange-200",
   "Mercado Pago": "text-sky-700 bg-sky-100 border-sky-200",
   "PWA": "text-teal-700 bg-teal-100 border-teal-200",
   "IA": "text-purple-700 bg-purple-100 border-purple-200",
   "AI": "text-purple-700 bg-purple-100 border-purple-200",
-  "APIs REST": "text-slate-700 bg-slate-100 border-slate-200",
+  "Claude Code": "text-purple-700 bg-purple-100 border-purple-200",
+  "Cursor": "text-purple-700 bg-purple-100 border-purple-200",
+  "GitHub Copilot": "text-purple-700 bg-purple-100 border-purple-200",
+  "Docker": "text-sky-700 bg-sky-100 border-sky-200",
+  "AWS": "text-amber-700 bg-amber-100 border-amber-200",
+  "Linux": "text-gray-700 bg-gray-100 border-gray-200",
+  "Git": "text-orange-700 bg-orange-100 border-orange-200",
   "REST APIs": "text-slate-700 bg-slate-100 border-slate-200",
+  "APIs REST": "text-slate-700 bg-slate-100 border-slate-200",
   "default": "text-slate-600 bg-slate-100 border-slate-200"
 };
 
 // --- DATOS ESTÁTICOS (no dependen del idioma) ---
 const DATA = {
   name: "Mario Nicolas Piva",
-  role: "Full Stack Developer",
+  role: "Full Stack Developer · AI-native",
   location: "Argentina",
   social: {
     github: "https://github.com/nicopiva13",
@@ -54,7 +59,7 @@ const DATA = {
       link: "https://doctainnova.com",
       icon: Code2,
       iconColor: "text-blue-500",
-      tags: ["React", "Next.js", "Laravel", "PHP", "Flutter", "PostgreSQL"]
+      tags: ["React", "Next.js", "TypeScript", "Laravel", "IA", "Cloudflare", "PostgreSQL"]
     },
     {
       company: "Maser Informática",
@@ -63,7 +68,7 @@ const DATA = {
       link: "https://www.maserinformatica.com/index.php",
       icon: Code2,
       iconColor: "text-sky-500",
-      tags: ["Angular", "React", "Node.js", "PHP", "Laravel", "SQL"],
+      tags: ["PHP", "Laravel", "Angular", "React", "Node.js", "SQL"],
       logoBg: "bg-[#1565C0]",
       logoPadding: "p-2",
       logoFit: "object-contain"
@@ -79,7 +84,7 @@ const DATA = {
       logoPadding: "p-1.5",
       icon: ShoppingBag,
       iconColor: "text-emerald-500",
-      tags: ["Next.js", "APIs REST", "Mercado Pago", "IA"]
+      tags: ["Next.js", "REST APIs", "Mercado Pago", "IA"]
     },
     {
       title: "GymAr",
@@ -112,27 +117,41 @@ const CONTENT = {
     langLabel: "ES",
     nav: [
       { label: "Experiencia", href: "#experience" },
+      { label: "Stack", href: "#stack" },
       { label: "Proyectos", href: "#projects" },
       { label: "Sobre mí", href: "#about" },
       { label: "Contacto", href: "#contact" }
     ],
     availability: "Disponible para trabajar",
-    bio: "+3 años construyendo y manteniendo aplicaciones web en producción. Especializado en PHP/Laravel, React, Angular y Node.js. Co-fundador de DoctaInnova, donde desarrollo productos SaaS y de e-commerce propios 🇦🇷.",
+    bio: "Full Stack Developer AI-native. +3 años construyendo y manteniendo aplicaciones en producción con React, TypeScript, Node.js y PHP/Laravel. Uso Claude Code y Cursor a diario para entregar más rápido, revisando y testeando cada salida. Co-fundador de DoctaInnova (Tiendoo, GymAr) 🇦🇷.",
+    stats: [
+      { value: "+3 años", label: "en producción" },
+      { value: "~5.200", label: "clientes servidos" },
+      { value: "AI-native", label: "Claude Code · Cursor" }
+    ],
     sectionExperience: "Experiencia",
+    sectionStack: "Stack & Skills",
     sectionProjects: "Proyectos Destacados",
     sectionAbout: "Sobre mí",
+    skills: [
+      { label: "IA aplicada al desarrollo", items: ["Claude Code", "Cursor", "GitHub Copilot"] },
+      { label: "Frontend", items: ["React", "TypeScript", "Next.js", "Angular", "Tailwind", "JavaScript"] },
+      { label: "Backend", items: ["Node.js", "PHP", "Laravel", "REST APIs", "PostgreSQL", "SQL"] },
+      { label: "DevOps & Cloud", items: ["Docker", "Cloudflare", "AWS", "Linux", "Git", "VPS"] }
+    ],
     about: (
       <>
         <p className="mb-4">
           Me llamo Mario Nicolas, pero me dicen <span className="font-semibold">Nico</span>.
-          Empecé a programar hace más de 3 años, cuando descubrí que con líneas de código podía resolver problemas reales.
-          Hoy combino mi trabajo como Full Stack Developer con mi rol de co-fundador en <span className="font-semibold">DoctaInnova</span>,
+          Empecé a programar hace más de 3 años, cuando descubrí que con código podía resolver problemas reales.
+          Hoy soy Full Stack Developer y co-fundador de <span className="font-semibold">DoctaInnova</span>,
           donde construyo productos propios como <span className="font-semibold">Tiendoo</span> y <span className="font-semibold">GymAr</span>.
         </p>
         <p className="mb-4">
-          Mi carrera fue un viaje desde el soporte TI hasta el desarrollo full stack. Trabajé con empresas como <span className="font-semibold">Alpha Química</span> y <span className="font-semibold">Maser Informática</span>,
-          modernizando sus sistemas y llevando sus operaciones a producción. Disfruto tanto del backend y las bases de datos
-          (PHP/Laravel, Node.js, PostgreSQL) como de crear experiencias mobile fluidas con Flutter.
+          Trabajo <span className="font-semibold">AI-native</span>: uso Claude Code y Cursor todos los días para entregar más rápido,
+          siempre revisando y testeando lo que genero. Mi fuerte es el desarrollo web de punta a punta —
+          <span className="font-semibold"> React, TypeScript y Node.js</span> en el front, <span className="font-semibold">PHP/Laravel y PostgreSQL</span> en el back —
+          con foco en APIs REST e integraciones (pagos, logística, IA). Hoy mantengo en producción un e-commerce B2B con más de <span className="font-semibold">5.200 clientes</span>.
         </p>
         <p>
           Más allá de la pantalla, soy fanático del <span className="font-semibold">gimnasio</span> y de <span className="font-semibold">viajar</span>: son mi forma de despejar la cabeza y volver al código con más energía.
@@ -144,45 +163,59 @@ const CONTENT = {
     experience: [
       {
         period: "2026 — Actualidad",
-        desc: "Estudio de desarrollo co-fundado. Construyo productos SaaS y de e-commerce propios (Tiendoo, GymAr) y soluciones a medida para pymes: tiendas online, sistemas de gestión y sitios institucionales, de punta a punta."
+        desc: "Estudio de desarrollo co-fundado. Construyo productos SaaS y de e-commerce propios (Tiendoo, GymAr) de punta a punta, integrando pagos, logística y asistentes de IA. Flujo de trabajo AI-native con Claude Code y Cursor."
       },
       {
         period: "2023 — Actualidad",
-        desc: "Desarrollo y mantenimiento de sistemas de gestión empresarial y plataformas de e-commerce. Diseño de APIs REST, integraciones con terceros y despliegues estables en producción, asegurando la continuidad operativa."
+        desc: "Desarrollo y mantengo sistemas de gestión y plataformas de e-commerce, incluyendo Coronel Mayorista, un e-commerce B2B mayorista con ~5.200 clientes y ~6.500 pedidos/mes. Diseño de APIs REST, integraciones y despliegues estables en producción."
       }
     ],
     projects: [
-      { desc: "Plataforma de e-commerce para pymes con un asistente de ventas por IA que vende 24/7, cobros con Mercado Pago e integración con logística (Andreani, OCA, Correo)." },
-      { desc: "Software SaaS de gestión para gimnasios: administración de socios, cuotas, control de accesos y métricas. Disponible como PWA instalable en el celular." },
-      { desc: "Plataforma de comercio electrónico B2B integral. Gestión de catálogo masivo, pedidos mayoristas y logística en tiempo real para optimizar la cadena de suministro." }
+      { desc: "Plataforma de e-commerce para pymes con un asistente de ventas por IA que vende 24/7, cobros con Mercado Pago y envíos integrados vía envia.com." },
+      { desc: "Software SaaS de gestión para gimnasios: administración de socios, cuotas, control de accesos y métricas. PWA instalable, con inyección de SEO por ruta vía Cloudflare Workers." },
+      { desc: "E-commerce mayorista B2B con ~5.200 clientes y ~6.500 pedidos/mes: catálogo masivo, pedidos mayoristas y logística. API REST en PHP/Laravel + Angular." }
     ],
-    footerRole: "Full Stack Developer"
+    footerRole: "Full Stack Developer · AI-native"
   },
   en: {
     langLabel: "EN",
     nav: [
       { label: "Experience", href: "#experience" },
+      { label: "Stack", href: "#stack" },
       { label: "Projects", href: "#projects" },
       { label: "About", href: "#about" },
       { label: "Contact", href: "#contact" }
     ],
     availability: "Available for work",
-    bio: "3+ years building and maintaining production web applications. Specialized in PHP/Laravel, React, Angular and Node.js. Co-founder of DoctaInnova, where I build my own SaaS and e-commerce products 🇦🇷.",
+    bio: "AI-native Full Stack Developer. 3+ years building and maintaining production apps with React, TypeScript, Node.js and PHP/Laravel. I use Claude Code and Cursor daily to ship faster, reviewing and testing every output. Co-founder of DoctaInnova (Tiendoo, GymAr) 🇦🇷.",
+    stats: [
+      { value: "3+ years", label: "in production" },
+      { value: "~5,200", label: "clients served" },
+      { value: "AI-native", label: "Claude Code · Cursor" }
+    ],
     sectionExperience: "Experience",
+    sectionStack: "Stack & Skills",
     sectionProjects: "Featured Projects",
     sectionAbout: "About Me",
+    skills: [
+      { label: "AI-assisted development", items: ["Claude Code", "Cursor", "GitHub Copilot"] },
+      { label: "Frontend", items: ["React", "TypeScript", "Next.js", "Angular", "Tailwind", "JavaScript"] },
+      { label: "Backend", items: ["Node.js", "PHP", "Laravel", "REST APIs", "PostgreSQL", "SQL"] },
+      { label: "DevOps & Cloud", items: ["Docker", "Cloudflare", "AWS", "Linux", "Git", "VPS"] }
+    ],
     about: (
       <>
         <p className="mb-4">
           My name is Mario Nicolas, but everyone calls me <span className="font-semibold">Nico</span>.
           I started programming more than 3 years ago, when I discovered I could solve real problems with lines of code.
-          Today I combine my work as a Full Stack Developer with my role as co-founder at <span className="font-semibold">DoctaInnova</span>,
+          Today I'm a Full Stack Developer and co-founder of <span className="font-semibold">DoctaInnova</span>,
           where I build my own products like <span className="font-semibold">Tiendoo</span> and <span className="font-semibold">GymAr</span>.
         </p>
         <p className="mb-4">
-          My career was a journey from IT support to full stack development. I worked with companies like <span className="font-semibold">Alpha Química</span> and <span className="font-semibold">Maser Informática</span>,
-          modernizing their systems and taking their operations to production. I enjoy backend and databases
-          (PHP/Laravel, Node.js, PostgreSQL) just as much as building smooth mobile experiences with Flutter.
+          I work <span className="font-semibold">AI-native</span>: I use Claude Code and Cursor every day to ship faster,
+          always reviewing and testing what I generate. My strength is end-to-end web development —
+          <span className="font-semibold"> React, TypeScript and Node.js</span> on the front, <span className="font-semibold">PHP/Laravel and PostgreSQL</span> on the back —
+          focused on REST APIs and integrations (payments, logistics, AI). I currently maintain a B2B e-commerce in production serving over <span className="font-semibold">5,200 clients</span>.
         </p>
         <p>
           Beyond the screen, I'm a fan of the <span className="font-semibold">gym</span> and <span className="font-semibold">traveling</span>: they're how I clear my head and come back to code with more energy.
@@ -194,19 +227,19 @@ const CONTENT = {
     experience: [
       {
         period: "2026 — Present",
-        desc: "Co-founded development studio. I build my own SaaS and e-commerce products (Tiendoo, GymAr) and custom solutions for SMBs: online stores, management systems and institutional sites, end to end."
+        desc: "Co-founded development studio. I build my own SaaS and e-commerce products (Tiendoo, GymAr) end to end, integrating payments, logistics and AI assistants. AI-native workflow with Claude Code and Cursor."
       },
       {
         period: "2023 — Present",
-        desc: "Development and maintenance of business management systems and e-commerce platforms. REST API design, third-party integrations and stable production deployments, ensuring operational continuity."
+        desc: "I develop and maintain management systems and e-commerce platforms, including Coronel Mayorista, a B2B wholesale e-commerce serving ~5,200 clients and ~6,500 orders/month. REST API design, integrations and stable production deployments."
       }
     ],
     projects: [
-      { desc: "E-commerce platform for SMBs with an AI sales assistant that sells 24/7, Mercado Pago payments and shipping integration (Andreani, OCA, Correo)." },
-      { desc: "SaaS management software for gyms: member administration, fees, access control and metrics. Available as an installable PWA on mobile." },
-      { desc: "Comprehensive B2B e-commerce platform. Massive catalog management, wholesale orders and real-time logistics to optimize the supply chain." }
+      { desc: "E-commerce platform for SMBs with an AI sales assistant that sells 24/7, Mercado Pago payments and integrated shipping via envia.com." },
+      { desc: "SaaS management software for gyms: member administration, fees, access control and metrics. Installable PWA, with per-route SEO injection via Cloudflare Workers." },
+      { desc: "B2B wholesale e-commerce serving ~5,200 clients and ~6,500 orders/month: massive catalog, wholesale orders and logistics. REST API in PHP/Laravel + Angular." }
     ],
-    footerRole: "Full Stack Developer"
+    footerRole: "Full Stack Developer · AI-native"
   }
 };
 
@@ -443,6 +476,18 @@ export default function App() {
           <p className={`text-lg leading-relaxed max-w-xl ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
             {t.bio}
           </p>
+
+          {/* STATS */}
+          <div className="grid grid-cols-3 gap-3 mt-8 max-w-xl">
+            {t.stats.map((s, i) => (
+              <div key={i} className={`rounded-2xl px-4 py-3 border text-center ${
+                isDark ? 'bg-[#171717] border-slate-800' : 'bg-white border-slate-200/60 shadow-sm'
+              }`}>
+                <div className={`text-lg md:text-xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{s.value}</div>
+                <div className={`text-[11px] md:text-xs mt-0.5 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>{s.label}</div>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="max-w-3xl mx-auto px-6 space-y-8">
@@ -488,6 +533,24 @@ export default function App() {
                   </p>
                   <div className="flex flex-wrap pt-1">
                     {job.tags.map(tag => <Badge key={tag} isDark={isDark}>{tag}</Badge>)}
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </section>
+
+          {/* STACK / SKILLS */}
+          <section id="stack" className="scroll-mt-32">
+            <h2 className={`text-sm font-bold uppercase tracking-wider mb-6 ml-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{t.sectionStack}</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {t.skills.map((group, i) => (
+                <Card key={i} isDark={isDark}>
+                  <h3 className={`text-sm font-bold mb-3 flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
+                    {i === 0 && <Sparkles size={15} className="text-purple-500" />}
+                    {group.label}
+                  </h3>
+                  <div className="flex flex-wrap">
+                    {group.items.map(tag => <Badge key={tag} isDark={isDark}>{tag}</Badge>)}
                   </div>
                 </Card>
               ))}
