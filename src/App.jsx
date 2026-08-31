@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, ArrowUpRight, Layers, Sun, Moon, User, Code2, Dumbbell, ShoppingBag, Boxes, Sparkles } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUpRight, ArrowRight, Layers, Sun, Moon, User, Code2, Dumbbell, ShoppingBag, Boxes, Sparkles, TrendingUp } from 'lucide-react';
 
 // --- ÍCONOS CUSTOM ---
 
@@ -26,6 +26,11 @@ const TAG_COLORS = {
   "Tailwind": "text-cyan-700 bg-cyan-100 border-cyan-200",
   "Cloudflare": "text-orange-700 bg-orange-100 border-orange-200",
   "Mercado Pago": "text-sky-700 bg-sky-100 border-sky-200",
+  "Webhooks": "text-slate-700 bg-slate-100 border-slate-200",
+  "envia.com": "text-sky-700 bg-sky-100 border-sky-200",
+  "Cloudflare Workers": "text-orange-700 bg-orange-100 border-orange-200",
+  "APIs de IA (LLM)": "text-purple-700 bg-purple-100 border-purple-200",
+  "AI APIs (LLM)": "text-purple-700 bg-purple-100 border-purple-200",
   "PWA": "text-teal-700 bg-teal-100 border-teal-200",
   "IA": "text-purple-700 bg-purple-100 border-purple-200",
   "AI": "text-purple-700 bg-purple-100 border-purple-200",
@@ -45,6 +50,7 @@ const TAG_COLORS = {
 const DATA = {
   name: "Mario Nicolas Piva",
   role: "Full Stack Developer · AI-native",
+  coreStack: "React · TypeScript · Next.js · Angular · Node.js · Laravel",
   location: "Argentina",
   social: {
     github: "https://github.com/nicopiva13",
@@ -123,21 +129,23 @@ const CONTENT = {
       { label: "Contacto", href: "#contact" }
     ],
     availability: "Disponible para trabajar",
-    bio: "Full Stack Developer AI-native. +3 años construyendo y manteniendo aplicaciones en producción con React, TypeScript, Node.js y PHP/Laravel. Uso Claude Code y Cursor a diario para entregar más rápido, revisando y testeando cada salida. Co-fundador de DoctaInnova (Tiendoo, GymAr) 🇦🇷.",
+    bio: "Construyo productos web y sistemas de e-commerce en producción, de punta a punta. Co-fundador de DoctaInnova (Tiendoo, GymAr) y dev del e-commerce B2B Coronel Mayorista. Trabajo AI-native con Claude Code y Cursor, revisando y testeando cada salida. 🇦🇷",
+    ctaProjects: "Ver proyectos",
+    ctaContact: "Hablemos",
     stats: [
       { value: "+3 años", label: "en producción" },
-      { value: "~5.200", label: "clientes servidos" },
-      { value: "AI-native", label: "Claude Code · Cursor" }
+      { value: "~5.200", label: "clientes B2B" },
+      { value: "~6.500", label: "pedidos / mes" }
     ],
     sectionExperience: "Experiencia",
-    sectionStack: "Stack & Skills",
+    sectionStack: "Stack en acción",
     sectionProjects: "Proyectos Destacados",
     sectionAbout: "Sobre mí",
     skills: [
-      { label: "IA aplicada al desarrollo", items: ["Claude Code", "Cursor", "GitHub Copilot"] },
-      { label: "Frontend", items: ["React", "TypeScript", "Next.js", "Angular", "Tailwind", "JavaScript"] },
-      { label: "Backend", items: ["Node.js", "PHP", "Laravel", "REST APIs", "PostgreSQL", "SQL"] },
-      { label: "DevOps & Cloud", items: ["Docker", "Cloudflare", "AWS", "Linux", "Git", "VPS"] }
+      { label: "Desarrollo web de punta a punta", accent: true, desc: "Diseño y construyo la aplicación completa, del front al back.", items: ["React", "TypeScript", "Next.js", "Angular", "Node.js", "Laravel", "PHP", "Tailwind"] },
+      { label: "Integraciones & APIs", desc: "Conecto pagos, logística y asistentes de IA a sistemas en producción.", items: ["REST APIs", "Mercado Pago", "Webhooks", "envia.com", "APIs de IA (LLM)", "PostgreSQL", "SQL"] },
+      { label: "AI-native workflow", ai: true, desc: "Uso IA para entregar más rápido, revisando y testeando cada salida.", items: ["Claude Code", "Cursor", "GitHub Copilot"] },
+      { label: "Deploy & producción", desc: "Despliego y mantengo apps estables con miles de usuarios reales.", items: ["Docker", "Cloudflare", "Cloudflare Workers", "Linux", "Git", "VPS"] }
     ],
     about: (
       <>
@@ -150,8 +158,8 @@ const CONTENT = {
         <p className="mb-4">
           Trabajo <span className="font-semibold">AI-native</span>: uso Claude Code y Cursor todos los días para entregar más rápido,
           siempre revisando y testeando lo que genero. Mi fuerte es el desarrollo web de punta a punta —
-          <span className="font-semibold"> React, TypeScript y Node.js</span> en el front, <span className="font-semibold">PHP/Laravel y PostgreSQL</span> en el back —
-          con foco en APIs REST e integraciones (pagos, logística, IA). Hoy mantengo en producción un e-commerce B2B con más de <span className="font-semibold">5.200 clientes</span>.
+          <span className="font-semibold"> React, TypeScript, Next.js y Angular</span> en el frontend, <span className="font-semibold">Node.js y PHP/Laravel</span> en el backend, con <span className="font-semibold">PostgreSQL/SQL</span> como capa de datos —
+          con foco en APIs REST e integraciones (pagos, logística, IA). Hoy mantengo en producción un e-commerce B2B con <span className="font-semibold">~5.200 clientes</span> y <span className="font-semibold">~6.500 pedidos/mes</span>.
         </p>
         <p>
           Más allá de la pantalla, soy fanático del <span className="font-semibold">gimnasio</span> y de <span className="font-semibold">viajar</span>: son mi forma de despejar la cabeza y volver al código con más energía.
@@ -167,14 +175,19 @@ const CONTENT = {
       },
       {
         period: "2023 — Actualidad",
-        desc: "Desarrollo y mantengo sistemas de gestión y plataformas de e-commerce, incluyendo Coronel Mayorista, un e-commerce B2B mayorista con ~5.200 clientes y ~6.500 pedidos/mes. Diseño de APIs REST, integraciones y despliegues estables en producción."
+        desc: "Desarrollo y mantengo sistemas de gestión y plataformas de e-commerce, incluyendo Coronel Mayorista, un e-commerce B2B mayorista. Diseño de APIs REST, integraciones (pagos, logística) y despliegues estables en producción.",
+        metric: "~5.200 clientes · ~6.500 pedidos/mes en producción"
       }
     ],
     projects: [
-      { desc: "Plataforma de e-commerce para pymes con un asistente de ventas por IA que vende 24/7, cobros con Mercado Pago y envíos integrados vía envia.com." },
-      { desc: "Software SaaS de gestión para gimnasios: administración de socios, cuotas, control de accesos y métricas. PWA instalable, con inyección de SEO por ruta vía Cloudflare Workers." },
-      { desc: "E-commerce mayorista B2B con ~5.200 clientes y ~6.500 pedidos/mes: catálogo masivo, pedidos mayoristas y logística. API REST en PHP/Laravel + Angular." }
+      { desc: "Plataforma de e-commerce para pymes con un asistente de ventas por IA que vende 24/7, cobros con Mercado Pago y envíos integrados vía envia.com.", contribution: "Desarrollé el asistente de ventas con IA (API de LLM), integré Mercado Pago con webhooks y la logística vía envia.com, y construí la API REST." },
+      { desc: "Software SaaS de gestión para gimnasios: administración de socios, cuotas, control de accesos y métricas. PWA instalable, con inyección de SEO por ruta vía Cloudflare Workers.", contribution: "Construí el SaaS de punta a punta en React + TypeScript sobre PHP, la PWA instalable y la inyección de SEO por ruta con Cloudflare Workers." },
+      { desc: "E-commerce mayorista B2B con ~5.200 clientes y ~6.500 pedidos/mes: catálogo masivo, pedidos mayoristas y logística. API REST en PHP/Laravel + Angular.", contribution: "Optimicé la obtención del carrito en la API PHP (pedidos con muchos artículos), desarrollé el módulo de logística (Andreani) y componentes a medida en Angular." }
     ],
+    contributionLabel: "Mi aporte",
+    contactTitle: "¿Construimos algo?",
+    contactText: "Estoy abierto a oportunidades Full Stack / Software Engineer — presencial en Córdoba, híbrido o remoto (y abierto a relocar). Si te interesa mi perfil, hablemos.",
+    contactEmailCta: "Escribime por email",
     footerRole: "Full Stack Developer · AI-native"
   },
   en: {
@@ -187,21 +200,23 @@ const CONTENT = {
       { label: "Contact", href: "#contact" }
     ],
     availability: "Available for work",
-    bio: "AI-native Full Stack Developer. 3+ years building and maintaining production apps with React, TypeScript, Node.js and PHP/Laravel. I use Claude Code and Cursor daily to ship faster, reviewing and testing every output. Co-founder of DoctaInnova (Tiendoo, GymAr) 🇦🇷.",
+    bio: "I build production web products and e-commerce systems, end to end. Co-founder of DoctaInnova (Tiendoo, GymAr) and developer of the B2B e-commerce Coronel Mayorista. I work AI-native with Claude Code and Cursor, reviewing and testing every output. 🇦🇷",
+    ctaProjects: "View projects",
+    ctaContact: "Let's talk",
     stats: [
       { value: "3+ years", label: "in production" },
-      { value: "~5,200", label: "clients served" },
-      { value: "AI-native", label: "Claude Code · Cursor" }
+      { value: "~5,200", label: "B2B clients" },
+      { value: "~6,500", label: "orders / month" }
     ],
     sectionExperience: "Experience",
-    sectionStack: "Stack & Skills",
+    sectionStack: "Stack in action",
     sectionProjects: "Featured Projects",
     sectionAbout: "About Me",
     skills: [
-      { label: "AI-assisted development", items: ["Claude Code", "Cursor", "GitHub Copilot"] },
-      { label: "Frontend", items: ["React", "TypeScript", "Next.js", "Angular", "Tailwind", "JavaScript"] },
-      { label: "Backend", items: ["Node.js", "PHP", "Laravel", "REST APIs", "PostgreSQL", "SQL"] },
-      { label: "DevOps & Cloud", items: ["Docker", "Cloudflare", "AWS", "Linux", "Git", "VPS"] }
+      { label: "End-to-end web development", accent: true, desc: "I design and build the whole app, from front to back.", items: ["React", "TypeScript", "Next.js", "Angular", "Node.js", "Laravel", "PHP", "Tailwind"] },
+      { label: "Integrations & APIs", desc: "I wire payments, logistics and AI assistants into production systems.", items: ["REST APIs", "Mercado Pago", "Webhooks", "envia.com", "AI APIs (LLM)", "PostgreSQL", "SQL"] },
+      { label: "AI-native workflow", ai: true, desc: "I use AI to ship faster, reviewing and testing every output.", items: ["Claude Code", "Cursor", "GitHub Copilot"] },
+      { label: "Deploy & production", desc: "I ship and maintain stable apps with thousands of real users.", items: ["Docker", "Cloudflare", "Cloudflare Workers", "Linux", "Git", "VPS"] }
     ],
     about: (
       <>
@@ -214,8 +229,8 @@ const CONTENT = {
         <p className="mb-4">
           I work <span className="font-semibold">AI-native</span>: I use Claude Code and Cursor every day to ship faster,
           always reviewing and testing what I generate. My strength is end-to-end web development —
-          <span className="font-semibold"> React, TypeScript and Node.js</span> on the front, <span className="font-semibold">PHP/Laravel and PostgreSQL</span> on the back —
-          focused on REST APIs and integrations (payments, logistics, AI). I currently maintain a B2B e-commerce in production serving over <span className="font-semibold">5,200 clients</span>.
+          <span className="font-semibold"> React, TypeScript, Next.js and Angular</span> on the frontend, <span className="font-semibold">Node.js and PHP/Laravel</span> on the backend, with <span className="font-semibold">PostgreSQL/SQL</span> as the data layer —
+          focused on REST APIs and integrations (payments, logistics, AI). I currently maintain a B2B e-commerce in production serving <span className="font-semibold">~5,200 clients</span> and <span className="font-semibold">~6,500 orders/month</span>.
         </p>
         <p>
           Beyond the screen, I'm a fan of the <span className="font-semibold">gym</span> and <span className="font-semibold">traveling</span>: they're how I clear my head and come back to code with more energy.
@@ -231,14 +246,19 @@ const CONTENT = {
       },
       {
         period: "2023 — Present",
-        desc: "I develop and maintain management systems and e-commerce platforms, including Coronel Mayorista, a B2B wholesale e-commerce serving ~5,200 clients and ~6,500 orders/month. REST API design, integrations and stable production deployments."
+        desc: "I develop and maintain management systems and e-commerce platforms, including Coronel Mayorista, a B2B wholesale e-commerce. REST API design, integrations (payments, logistics) and stable production deployments.",
+        metric: "~5,200 clients · ~6,500 orders/month in production"
       }
     ],
     projects: [
-      { desc: "E-commerce platform for SMBs with an AI sales assistant that sells 24/7, Mercado Pago payments and integrated shipping via envia.com." },
-      { desc: "SaaS management software for gyms: member administration, fees, access control and metrics. Installable PWA, with per-route SEO injection via Cloudflare Workers." },
-      { desc: "B2B wholesale e-commerce serving ~5,200 clients and ~6,500 orders/month: massive catalog, wholesale orders and logistics. REST API in PHP/Laravel + Angular." }
+      { desc: "E-commerce platform for SMBs with an AI sales assistant that sells 24/7, Mercado Pago payments and integrated shipping via envia.com.", contribution: "Built the AI sales assistant (LLM API), integrated Mercado Pago via webhooks and shipping through envia.com, and built the REST API." },
+      { desc: "SaaS management software for gyms: member administration, fees, access control and metrics. Installable PWA, with per-route SEO injection via Cloudflare Workers.", contribution: "Built the SaaS end to end in React + TypeScript over PHP, the installable PWA, and per-route SEO injection with Cloudflare Workers." },
+      { desc: "B2B wholesale e-commerce serving ~5,200 clients and ~6,500 orders/month: massive catalog, wholesale orders and logistics. REST API in PHP/Laravel + Angular.", contribution: "Optimized cart retrieval in the PHP API (orders with many items), built the logistics module (Andreani) and custom Angular components." }
     ],
+    contributionLabel: "My contribution",
+    contactTitle: "Let's build something?",
+    contactText: "I'm open to Full Stack / Software Engineer roles — on-site in Córdoba, hybrid or remote (and open to relocation). If my profile fits, let's talk.",
+    contactEmailCta: "Email me",
     footerRole: "Full Stack Developer · AI-native"
   }
 };
@@ -432,7 +452,7 @@ export default function App() {
 
       <div className="relative z-10">
         {/* HEADER / HERO */}
-        <div id="hero" className="max-w-3xl mx-auto px-6 pt-12 pb-12 scroll-mt-32">
+        <div id="hero" className="max-w-4xl mx-auto px-6 pt-12 pb-12 scroll-mt-32">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
             <div className="flex items-center gap-5">
               <Avatar isDark={isDark} />
@@ -465,20 +485,50 @@ export default function App() {
               </div>
             </div>
 
-            {/* ID "contact" para el scroll hacia las redes */}
-            <div id="contact" className="flex gap-3 scroll-mt-32">
+            <div className="flex gap-3">
               <SocialButton icon={Github} href={DATA.social.github} label="GitHub" hoverColorClass="hover:bg-black hover:border-black" isDark={isDark} />
               <SocialButton icon={Linkedin} href={DATA.social.linkedin} label="LinkedIn" hoverColorClass="hover:bg-[#0077b5] hover:border-[#0077b5]" isDark={isDark} />
               <SocialButton icon={Mail} href={DATA.social.email} label="Email" hoverColorClass="hover:bg-[#EA4335] hover:border-[#EA4335]" isDark={isDark} />
               <SocialButton icon={WhatsappIcon} href={DATA.social.whatsapp} label="WhatsApp" hoverColorClass="hover:bg-[#25D366] hover:border-[#25D366]" isDark={isDark} />
             </div>
           </div>
-          <p className={`text-lg leading-relaxed max-w-xl ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+          <p className={`text-lg leading-relaxed max-w-2xl ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
             {t.bio}
           </p>
 
+          {/* CORE STACK LINE */}
+          <p className={`mt-4 text-sm font-medium tracking-tight ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
+            {DATA.coreStack}
+          </p>
+
+          {/* CTAs */}
+          <div className="flex flex-wrap gap-3 mt-6">
+            <a
+              href="#projects"
+              className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 ${
+                isDark
+                  ? 'bg-white text-black hover:bg-slate-200'
+                  : 'bg-slate-900 text-white hover:bg-slate-700 shadow-sm'
+              }`}
+            >
+              {t.ctaProjects}
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href="#contact"
+              className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold border transition-all duration-300 ${
+                isDark
+                  ? 'bg-transparent text-slate-200 border-slate-700 hover:border-slate-500 hover:bg-slate-800/40'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-sm'
+              }`}
+            >
+              {t.ctaContact}
+              <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+
           {/* STATS */}
-          <div className="grid grid-cols-3 gap-3 mt-8 max-w-xl">
+          <div className="grid grid-cols-3 gap-3 mt-8 max-w-2xl">
             {t.stats.map((s, i) => (
               <div key={i} className={`rounded-2xl px-4 py-3 border text-center ${
                 isDark ? 'bg-[#171717] border-slate-800' : 'bg-white border-slate-200/60 shadow-sm'
@@ -490,7 +540,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="max-w-3xl mx-auto px-6 space-y-8">
+        <div className="max-w-4xl mx-auto px-6 space-y-8">
 
           {/* EXPERIENCIA */}
           <section id="experience" className="scroll-mt-32">
@@ -528,9 +578,17 @@ export default function App() {
                       {t.experience[i]?.period}
                     </span>
                   </div>
-                  <p className={`leading-relaxed mb-5 text-sm md:text-base ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                  <p className={`leading-relaxed mb-4 text-sm md:text-base ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     {t.experience[i]?.desc}
                   </p>
+                  {t.experience[i]?.metric && (
+                    <div className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 mb-5 text-sm font-semibold border ${
+                      isDark ? 'bg-blue-950/40 text-blue-300 border-blue-900/60' : 'bg-blue-50 text-blue-700 border-blue-100'
+                    }`}>
+                      <TrendingUp size={16} className="shrink-0" />
+                      {t.experience[i].metric}
+                    </div>
+                  )}
                   <div className="flex flex-wrap pt-1">
                     {job.tags.map(tag => <Badge key={tag} isDark={isDark}>{tag}</Badge>)}
                   </div>
@@ -544,11 +602,21 @@ export default function App() {
             <h2 className={`text-sm font-bold uppercase tracking-wider mb-6 ml-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{t.sectionStack}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {t.skills.map((group, i) => (
-                <Card key={i} isDark={isDark}>
-                  <h3 className={`text-sm font-bold mb-3 flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
-                    {i === 0 && <Sparkles size={15} className="text-purple-500" />}
+                <Card
+                  key={i}
+                  isDark={isDark}
+                  className={group.accent ? `sm:col-span-2 ring-1 ${isDark ? 'ring-blue-500/30' : 'ring-blue-500/20'}` : ''}
+                >
+                  <h3 className={`text-base font-bold flex items-center gap-2 ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
+                    {group.accent && <Layers size={16} className="text-blue-500" />}
+                    {group.ai && <Sparkles size={16} className="text-purple-500" />}
                     {group.label}
                   </h3>
+                  {group.desc && (
+                    <p className={`text-sm leading-relaxed mt-1.5 mb-3.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                      {group.desc}
+                    </p>
+                  )}
                   <div className="flex flex-wrap">
                     {group.items.map(tag => <Badge key={tag} isDark={isDark}>{tag}</Badge>)}
                   </div>
@@ -586,6 +654,12 @@ export default function App() {
                     <div className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                       {t.projects[i]?.desc}
                     </div>
+                    {t.projects[i]?.contribution && (
+                      <div className={`mt-3 pt-3 border-t text-sm leading-relaxed ${isDark ? 'border-slate-800 text-slate-300' : 'border-slate-100 text-slate-600'}`}>
+                        <span className={`font-semibold ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>{t.contributionLabel}: </span>
+                        {t.projects[i].contribution}
+                      </div>
+                    )}
                     {project.tags && (
                       <div className="flex flex-wrap mt-4">
                         {project.tags.map(tag => <Badge key={tag} isDark={isDark}>{tag}</Badge>)}
@@ -613,6 +687,51 @@ export default function App() {
                <div className={`leading-relaxed text-base md:text-lg ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
                   {t.about}
                </div>
+            </div>
+          </section>
+
+          {/* CONTACTO */}
+          <section id="contact" className="scroll-mt-32">
+            <div className={`relative overflow-hidden rounded-3xl p-8 md:p-12 border text-center transition-all duration-300 ${
+              isDark ? 'bg-[#171717] border-slate-800' : 'bg-white border-slate-200/60 shadow-sm'
+            }`}>
+              <div className={`pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[420px] h-[240px] rounded-full blur-3xl ${
+                isDark ? 'bg-blue-600/10' : 'bg-blue-400/15'
+              }`}></div>
+
+              <div className="relative">
+                <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border mb-5 ${
+                  isDark ? 'bg-emerald-900/30 text-emerald-400 border-emerald-800' : 'bg-emerald-100/80 text-emerald-700 border-emerald-200'
+                }`}>
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                  {t.availability}
+                </span>
+
+                <h2 className={`text-2xl md:text-3xl font-bold tracking-tight mb-3 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  {t.contactTitle}
+                </h2>
+                <p className={`max-w-xl mx-auto leading-relaxed mb-8 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                  {t.contactText}
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={DATA.social.email}
+                    className={`group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 ${
+                      isDark ? 'bg-white text-black hover:bg-slate-200' : 'bg-slate-900 text-white hover:bg-slate-700 shadow-sm'
+                    }`}
+                  >
+                    <Mail size={18} />
+                    {t.contactEmailCta}
+                  </a>
+                  <SocialButton icon={Linkedin} href={DATA.social.linkedin} label="LinkedIn" hoverColorClass="hover:bg-[#0077b5] hover:border-[#0077b5]" isDark={isDark} />
+                  <SocialButton icon={Github} href={DATA.social.github} label="GitHub" hoverColorClass="hover:bg-black hover:border-black" isDark={isDark} />
+                  <SocialButton icon={WhatsappIcon} href={DATA.social.whatsapp} label="WhatsApp" hoverColorClass="hover:bg-[#25D366] hover:border-[#25D366]" isDark={isDark} />
+                </div>
+              </div>
             </div>
           </section>
 
